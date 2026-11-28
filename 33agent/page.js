@@ -200,10 +200,18 @@
       pip.style.borderRadius = '1px';
       pip.style.top = (from - 1) + 'px';
       pip.getBoundingClientRect();
-      pip.style.transition = 'top .5s cubic-bezier(.4, 0, .2, 1), height .5s cubic-bezier(.4, 0, .2, 1)';
+      pip.style.transition = 'top .9s cubic-bezier(.22, 1, .36, 1), height .9s cubic-bezier(.22, 1, .36, 1)';
       pip.style.top = spanTop + 'px';
       pip.style.height = Math.max(span, 2) + 'px';
-      flowTimer = setTimeout(() => paintDot(center), 500);
+      pipCenter = center;
+      flowTimer = setTimeout(() => {
+        pip.style.transition = 'top .5s cubic-bezier(.22, 1, .36, 1), height .5s cubic-bezier(.22, 1, .36, 1), width .5s cubic-bezier(.22, 1, .36, 1), left .5s cubic-bezier(.22, 1, .36, 1)';
+        pip.style.left = '-4px';
+        pip.style.width = '8px';
+        pip.style.height = '8px';
+        pip.style.borderRadius = '999px';
+        pip.style.top = (center - 4) + 'px';
+      }, 900);
     };
     const select = (id, instant) => {
       if (id === active && !instant) return;

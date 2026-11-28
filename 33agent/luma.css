@@ -303,8 +303,8 @@ section { padding: 84px 0 12px; scroll-margin-top: 84px; }
 .flow-pip { position: absolute; left: -4px; top: 32px; z-index: 2; width: 8px; height: 8px; border-radius: 999px; background: var(--lime-b); pointer-events: none; }
 .flow-stage { display: grid; gap: 92px; }
 .flow-panel { scroll-margin-top: 96px; }
-.flow-nav button { position: relative; display: block; width: 100%; padding: 14px 8px 14px 0; border: 0; background: transparent; color: #8e8e96; text-align: left; cursor: pointer; }
-.flow-nav button::before { content: ""; position: absolute; left: -26px; top: 22px; width: 8px; height: 8px; border-radius: 50%; background: #3c4034; }
+.flow-nav button { position: relative; display: block; width: 100%; padding: 14px 8px 14px 0; border: 0; background: transparent; color: #8e8e96; text-align: left; cursor: pointer; transition: color .8s ease; }
+.flow-nav button::before { content: ""; position: absolute; left: -26px; top: 22px; width: 8px; height: 8px; border-radius: 50%; background: #3c4034; transition: opacity .8s ease; }
 .flow-nav button[aria-current="true"] { color: #fff; }
 .flow-nav button[aria-current="true"]::before { opacity: 0; }
 .flow-kicker { display: block; color: var(--lime-b); font-size: 12px; font-weight: 650; letter-spacing: .12em; }
@@ -356,9 +356,9 @@ section { padding: 84px 0 12px; scroll-margin-top: 84px; }
 .flow-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; padding: 0; border: 0; border-radius: 50%; background: #fff; cursor: pointer; display: grid; place-items: center; }
 .flow-play[hidden] { display: none; }
 .mock-pub { position: relative; display: flex; align-items: stretch; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; min-height: 128px; }
-.mock-pub li { position: relative; flex: 1 1 0; max-width: 100%; min-width: 0; display: grid; justify-items: center; align-content: center; gap: 8px; background: #fff; border-radius: 16px; padding: 22px 10px 16px; text-align: center; overflow: hidden; transition: flex-basis .55s cubic-bezier(.4, 0, .2, 1), flex-grow .55s cubic-bezier(.4, 0, .2, 1), max-width .55s cubic-bezier(.4, 0, .2, 1), opacity .4s ease, transform .16s ease, padding .55s ease, margin .55s ease; }
+.mock-pub li { position: relative; flex: 0 0 calc((100% - 20px) / 3); max-width: calc((100% - 20px) / 3); min-width: 0; display: grid; justify-items: center; align-content: center; gap: 8px; background: #fff; border-radius: 16px; padding: 22px 10px 16px; text-align: center; overflow: hidden; transition: flex-basis .65s cubic-bezier(.22, 1, .36, 1), max-width .65s cubic-bezier(.22, 1, .36, 1), opacity .4s ease, transform .16s ease, padding .65s cubic-bezier(.22, 1, .36, 1), margin .65s cubic-bezier(.22, 1, .36, 1); }
 .mock-pub li.hit { transform: scale(.94); }
-.mock-pub li.gone { flex: 0 0 0px; max-width: 0; opacity: 0; padding-left: 0; padding-right: 0; margin-right: -10px; pointer-events: none; }
+.mock-pub li.gone { flex-basis: 0; max-width: 0; opacity: 0; padding-left: 0; padding-right: 0; margin-right: -10px; pointer-events: none; }
 .mock-pub img.brand { width: 44px; height: 44px; display: block; transition: opacity .25s ease; }
 .mock-pub li.loading .brand { opacity: .28; }
 .pub-ring { position: absolute; left: 50%; top: 13px; width: 64px; height: 64px; margin-left: -32px; border-radius: 50%; border: 4px solid #e6e6e1; border-top-color: #7ea000; border-right-color: #c6e06a; opacity: 0; pointer-events: none; }
@@ -448,7 +448,11 @@ section { padding: 84px 0 12px; scroll-margin-top: 84px; }
     radial-gradient(90% 120% at 100% 130%, rgba(96, 110, 82, .32) 0%, transparent 58%),
     linear-gradient(122deg, #ffffff 0%, #eef1ea 26%, #c9d1c4 60%, #a4aea0 80%, #e3e8de 100%);
   box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(36, 44, 28, .12), 0 12px 26px rgba(22, 32, 8, .16);
-  animation: none;
+  animation: impulse-gray 1.35s cubic-bezier(.16, 1, .3, 1) infinite;
+}
+@keyframes impulse-gray {
+  0% { box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(36, 44, 28, .12), 0 0 0 0 rgba(88, 96, 80, .55); }
+  100% { box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(36, 44, 28, .12), 0 0 0 28px rgba(88, 96, 80, 0); }
 }
 .plan[data-key="club"] .button:hover::after,
 .plan[data-key="self"] .button:hover::after { animation: none; }
