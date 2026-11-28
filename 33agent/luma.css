@@ -210,6 +210,13 @@ section { padding: 84px 0 12px; scroll-margin-top: 84px; }
 .viz .flow {
   stroke-dasharray: 6 7; animation: dash 2.8s linear infinite;
 }
+.viz .ink { stroke-dasharray: 30; animation: write 2.8s ease-in-out infinite; }
+.viz .ink.d2 { animation-delay: .2s; }
+.viz .ink.d3 { animation-delay: .4s; }
+.viz .lens { transform-box: fill-box; transform-origin: center; animation: look 2.8s ease-in-out infinite; }
+.viz .spark { transform-box: fill-box; transform-origin: center; animation: pop 2.4s ease-in-out infinite; }
+.viz .spark.s2 { animation-delay: .35s; }
+.viz .spark.s3 { animation-delay: .7s; }
 .viz .dot, .viz .ring { transform-box: fill-box; transform-origin: center; animation: pop 2.4s ease-in-out infinite; }
 .viz .frame { transform-box: fill-box; transform-origin: center; animation: lift 2.6s ease-in-out infinite; }
 .viz .f2 { animation-delay: .25s; }
@@ -221,6 +228,14 @@ section { padding: 84px 0 12px; scroll-margin-top: 84px; }
 .viz .b3 { animation-delay: .3s; }
 .viz .b4 { animation-delay: .45s; }
 @keyframes dash { to { stroke-dashoffset: -26; } }
+@keyframes write {
+  0% { stroke-dashoffset: 30; }
+  45%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes look {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(5px, 3px); }
+}
 @keyframes pop {
   0%, 100% { transform: scale(1); opacity: .7; }
   50% { transform: scale(1.06); opacity: 1; }
@@ -297,6 +312,32 @@ section { padding: 84px 0 12px; scroll-margin-top: 84px; }
 @keyframes sheen {
   0% { transform: translateX(-190%) skewX(-18deg); }
   100% { transform: translateX(320%) skewX(-18deg); }
+}
+.plan[data-key="club"] .button {
+  color: #f3f6ec;
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, .16), transparent 42%),
+    linear-gradient(155deg, #46503c 0%, #2a3124 58%, #1c2218 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 10px 24px rgba(0, 0, 0, .16);
+}
+.plan[data-key="club"] .button:hover {
+  color: #fff;
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, .22), transparent 46%),
+    linear-gradient(155deg, #556248 0%, #343c2c 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 0 0 0 rgba(0, 0, 0, 0);
+  animation: none;
+}
+.plan[data-key="self"] .button {
+  color: #1c2118;
+  background: linear-gradient(180deg, #f7f8f4 0%, #d5d9ce 100%);
+  box-shadow: inset 0 1px 0 #fff, 0 8px 18px rgba(22, 32, 8, .08);
+}
+.plan[data-key="self"] .button:hover {
+  color: #14180f;
+  background: linear-gradient(180deg, #fff 0%, #e4e7de 100%);
+  box-shadow: inset 0 1px 0 #fff, 0 8px 18px rgba(22, 32, 8, .1);
+  animation: none;
 }
 .text-button {
   margin-top: 16px; padding: 0; border: 0; background: transparent;
@@ -388,12 +429,15 @@ section { padding: 84px 0 12px; scroll-margin-top: 84px; }
 }
 .plan[data-key="zoom"] { color: #f6ffe8; background: rgba(219, 239, 144, .07); }
 .plan-label { margin: 0 0 10px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; font-weight: 650; }
+.plan-mark { width: 40px; height: 40px; margin-bottom: 14px; color: var(--lime-b); }
 .plan-header h3 { font-size: 26px; letter-spacing: -0.035em; margin: 0 0 10px; font-weight: 600; }
+.plan-group h4 svg { width: 18px; height: 18px; flex: none; }
 .plan-header p, .plan-group p, .plan-group li { font-size: 15px; font-weight: 450; line-height: 1.45; }
 .plan:not([data-key="zoom"]) .plan-header p,
 .plan:not([data-key="zoom"]) .plan-group p,
 .plan:not([data-key="zoom"]) .plan-group li { color: #d0d0d6; }
 .plan-group h4 {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
   font-size: 13px; margin: 18px 0 8px; letter-spacing: .07em; text-transform: uppercase; color: var(--lime-b);
 }
 .plan-group ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
@@ -482,6 +526,8 @@ html.light .day .plan[data-key="zoom"] :is(h3, p, li) { color: #1c2118; }
 html.light .day .plan .excluded { background: #e8eadf; color: #5c6356; box-shadow: none; }
 html.light .day .plan-group h4,
 html.light .day .after-pricing a,
+html.light .day .plan-mark,
+html.light .day .plan-group h4 svg,
 html.light .day .icon-board svg,
 html.light .day .faq-item > button::after { color: #4a6410; }
 html.light .day .plan:not([data-key="zoom"]) .plan-bottom p:not(.price),
