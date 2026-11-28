@@ -1,0 +1,44 @@
+(() => {
+  const video = document.querySelector('#egor-video');
+  const start = document.querySelector('.founder-play');
+  const status = document.querySelector('.video-status');
+  if (video && start) {
+    start.addEventListener('click', async () => {
+      status.hidden = true;
+      try { await video.play(); start.hidden = true; }
+      catch { start.hidden = false; status.textContent = 'Видео пока не загрузилось. Попробуй нажать ещё раз.'; status.hidden = false; }
+    });
+    video.addEventListener('play', () => { start.hidden = true; });
+    video.addEventListener('ended', () => { start.hidden = false; });
+  }
+  const rows = [...document.querySelectorAll('[data-time-row]')];
+  if (!rows.length) return;
+  const inputs = rows.flatMap(row => [...row.querySelectorAll('input')]);
+  const defaults = inputs.map(input => input.value);
+  const format = value => {
+    const n = Math.abs(value); const hours = Math.floor(n / 60); const mins = n % 60;
+    return (hours ? hours + ' ч' : '') + (hours && mins ? ' ' : '') + (mins || !hours ? mins + ' мин' : '');
+  };
+  function update() {
+    let manualTotal = 0, agentTotal = 0, valid = true;
+    rows.forEach(row => {
+      const manual = row.querySelector('[data-time="manual"]');
+      const agent = row.querySelector('[data-time="agent"]');
+      const okay = [manual,agent].every(input => input.value.trim() !== '' && input.validity.valid && Number.isFinite(input.valueAsNumber));
+      const output = row.querySelector('.row-saving');
+      if (!okay) { valid = false; output.textContent = '—'; return; }
+      manualTotal += manual.valueAsNumber; agentTotal += agent.valueAsNumber;
+      const delta = manual.valueAsNumber-agent.valueAsNumber;
+      output.textContent = (delta < 0 ? '−' : '')+format(delta);
+      output.classList.toggle('negative',delta<0);
+    });
+    document.querySelector('#manual-total').textContent = valid ? format(manualTotal) : '—';
+    document.querySelector('#agent-total').textContent = valid ? format(agentTotal) : '—';
+    const difference = manualTotal-agentTotal;
+    document.querySelector('#saving-label').textContent = !valid ? 'Укажи целое число от 0 до 1440 в каждом поле' : difference < 0 ? 'В этом примере с агентом требуется больше времени' : difference === 0 ? 'В этом примере время одинаковое' : 'В этом примере освобождается';
+    document.querySelector('#time-saved').textContent = valid ? format(difference) : '—';
+  }
+  inputs.forEach(input => input.addEventListener('input',update));
+  document.querySelector('.estimate-reset').addEventListener('click',()=>{inputs.forEach((input,i)=>{input.value=defaults[i]});update()});
+  update();
+})();
