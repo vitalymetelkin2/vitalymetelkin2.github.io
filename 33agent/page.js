@@ -24,17 +24,6 @@
     reel.addEventListener('play', () => { reelStart.hidden = true; });
     reel.addEventListener('ended', () => { reelStart.hidden = false; reel.controls = false; });
   }
-  const flow = document.querySelector('.flow');
-  if (flow) {
-    const reveal = () => flow.classList.add('shown');
-    if (!('IntersectionObserver' in window)) reveal();
-    else {
-      const watch = new IntersectionObserver(entries => {
-        if (entries.some(entry => entry.isIntersecting)) { reveal(); watch.disconnect(); }
-      }, { threshold: 0.3 });
-      watch.observe(flow);
-    }
-  }
   const faqItems = [...document.querySelectorAll('.faq-item')];
   const hoverOpen = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const setOpen = (item, open) => {
@@ -78,6 +67,25 @@
     syncHeader();
     addEventListener('scroll', syncHeader, { passive: true });
     addEventListener('resize', syncHeader);
+  }
+  const flow = document.querySelector('.flow-steps');
+  if (flow) {
+    const tabs = [...flow.querySelectorAll('.flow-nav button')];
+    const panels = [...flow.querySelectorAll('.flow-panel')];
+    const select = id => {
+      tabs.forEach(tab => {
+        const on = tab.getAttribute('aria-controls') === id;
+        if (on) tab.setAttribute('aria-current', 'true');
+        else tab.removeAttribute('aria-current');
+      });
+      panels.forEach(panel => { panel.hidden = panel.id !== id; });
+    };
+    const hover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    tabs.forEach(tab => {
+      const id = tab.getAttribute('aria-controls');
+      tab.addEventListener('click', () => select(id));
+      if (hover) tab.addEventListener('mouseenter', () => select(id));
+    });
   }
   const pace = document.querySelector('.pace-row');
   if (pace) {
