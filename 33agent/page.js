@@ -56,6 +56,19 @@
       faqItems.forEach(other => setOpen(other, open && other === item));
     });
   });
+  const faqList = document.querySelector('.faq-list');
+  if (faqList) {
+    const reserveFaq = () => {
+      faqList.style.minHeight = '0px';
+      const open = faqList.querySelector('.faq-item.open .faq-a > div');
+      const maxAnswer = Math.max(...[...faqList.querySelectorAll('.faq-a > div')].map(node => node.scrollHeight));
+      const openHeight = open ? open.getBoundingClientRect().height : 0;
+      const base = faqList.getBoundingClientRect().height - openHeight;
+      faqList.style.minHeight = Math.ceil(base + maxAnswer) + 'px';
+    };
+    reserveFaq();
+    addEventListener('resize', reserveFaq);
+  }
   const pricing = document.querySelector('#pricing');
   const header = document.querySelector('.site-header');
   if (pricing && header) {
