@@ -78,14 +78,20 @@
         if (on) tab.setAttribute('aria-current', 'true');
         else tab.removeAttribute('aria-current');
       });
-      panels.forEach(panel => { panel.hidden = panel.id !== id; });
     };
-    const hover = matchMedia('(hover: hover) and (pointer: fine)').matches;
     tabs.forEach(tab => {
-      const id = tab.getAttribute('aria-controls');
-      tab.addEventListener('click', () => select(id));
-      if (hover) tab.addEventListener('mouseenter', () => select(id));
+      tab.addEventListener('click', () => {
+        const panel = document.getElementById(tab.getAttribute('aria-controls'));
+        if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
     });
+    if ('IntersectionObserver' in window) {
+      const watch = new IntersectionObserver(entries => {
+        const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) select(visible.target.id);
+      }, { threshold: [0.35, 0.6], rootMargin: '-18% 0px -40% 0px' });
+      panels.forEach(panel => watch.observe(panel));
+    }
   }
   const pace = document.querySelector('.pace-row');
   if (pace) {
