@@ -59,7 +59,9 @@
   const pricing = document.querySelector('#pricing');
   const header = document.querySelector('.site-header');
   if (pricing && header) {
-    const syncHeader = () => header.classList.toggle('on-light', pricing.getBoundingClientRect().top <= header.offsetHeight);
+    const syncHeader = () => {
+      document.documentElement.classList.toggle('light', pricing.getBoundingClientRect().top <= header.offsetHeight + 4);
+    };
     syncHeader();
     addEventListener('scroll', syncHeader, { passive: true });
     addEventListener('resize', syncHeader);
