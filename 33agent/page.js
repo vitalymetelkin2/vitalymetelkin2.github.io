@@ -90,25 +90,45 @@
       } else node.textContent = minutes + ' мин';
     };
     clocks.forEach(node => paint(node, 0));
+    let token = 0;
+    let seen = false;
     const run = () => {
+      const mine = ++token;
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const started = performance.now();
-      const duration = 850;
+      const duration = 900;
       const tick = now => {
+        if (mine !== token) return;
         const t = reduce ? 1 : Math.min(1, (now - started) / duration);
         const eased = 1 - Math.pow(1 - t, 3);
         clocks.forEach(node => paint(node, Math.round(Number(node.dataset.count) * eased)));
         if (t < 1) requestAnimationFrame(tick);
       };
+      clocks.forEach(node => paint(node, 0));
       requestAnimationFrame(tick);
     };
+    const arrive = () => { if (!seen) { seen = true; run(); } };
+    const leave = () => { seen = false; token += 1; clocks.forEach(node => paint(node, 0)); };
     if (!('IntersectionObserver' in window)) run();
     else {
       const watch = new IntersectionObserver(entries => {
-        if (entries.some(entry => entry.isIntersecting)) { run(); watch.disconnect(); }
-      }, { threshold: 0.45 });
+        entries.forEach(entry => entry.isIntersecting ? arrive() : leave());
+      }, { threshold: 0.55 });
       watch.observe(pace);
     }
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', () => {
+        const id = link.getAttribute('href').slice(1);
+        if (id !== 'how' && id !== 'egor') return;
+        setTimeout(() => {
+          const box = pace.getBoundingClientRect();
+          const visible = box.top < innerHeight * 0.72 && box.bottom > innerHeight * 0.28;
+          if (!visible) return;
+          seen = false;
+          arrive();
+        }, 700);
+      });
+    });
   }
   const rows = [...document.querySelectorAll('[data-time-row]')];
   if (!rows.length) return;
