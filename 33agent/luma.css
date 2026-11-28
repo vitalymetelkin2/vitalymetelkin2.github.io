@@ -217,11 +217,14 @@ section { padding: 84px 0 12px; scroll-margin-top: 84px; }
 .viz .ink { stroke-dasharray: 30; animation: write 2.8s ease-in-out infinite; }
 .viz .ink.d2 { animation-delay: .2s; }
 .viz .ink.d3 { animation-delay: .4s; }
-.viz .note { transform-box: fill-box; transform-origin: center; animation: arrive 2.8s ease-in-out infinite; }
-.viz .n1 { --x: -16px; --y: 8px; }
-.viz .n2 { --x: 0px; --y: -14px; animation-delay: .16s; }
-.viz .n3 { --x: 16px; --y: 8px; animation-delay: .32s; }
-.viz .up { transform-box: fill-box; transform-origin: center bottom; animation: send 2.2s ease-in-out infinite; }
+.viz .ray { animation: blink 1.8s ease-in-out infinite; }
+.viz .r2 { animation-delay: .12s; }
+.viz .r3 { animation-delay: .24s; }
+.viz .r4 { animation-delay: .36s; }
+.viz .r5 { animation-delay: .48s; }
+.viz .bulb { transform-box: fill-box; transform-origin: center; animation: glow 1.8s ease-in-out infinite; }
+.viz .plane { transform-box: fill-box; transform-origin: center; animation: fly 2.4s ease-in-out infinite; }
+.viz .trail { animation: dash 2.4s linear infinite; }
 .viz .dot, .viz .ring { transform-box: fill-box; transform-origin: center; animation: pop 2.4s ease-in-out infinite; }
 .viz .frame { transform-box: fill-box; transform-origin: center; animation: lift 2.6s ease-in-out infinite; }
 .viz .f2 { animation-delay: .25s; }
@@ -236,14 +239,19 @@ section { padding: 84px 0 12px; scroll-margin-top: 84px; }
   0% { stroke-dashoffset: 30; }
   45%, 100% { stroke-dashoffset: 0; }
 }
-@keyframes arrive {
-  0%, 100% { transform: translate(var(--x), var(--y)); opacity: .3; }
-  42%, 72% { transform: translate(0, 0); opacity: 1; }
+@keyframes blink {
+  0%, 100% { opacity: .15; }
+  40%, 62% { opacity: 1; }
 }
-@keyframes send {
-  0% { transform: translateY(10px); opacity: 0; }
-  28%, 62% { transform: translateY(0); opacity: 1; }
-  100% { transform: translateY(-14px); opacity: 0; }
+@keyframes glow {
+  0%, 100% { opacity: .45; }
+  40%, 62% { opacity: 1; }
+}
+@keyframes fly {
+  0% { transform: translate(-16px, 12px); opacity: 0; }
+  18% { opacity: 1; }
+  70% { transform: translate(18px, -14px); opacity: 1; }
+  100% { transform: translate(26px, -18px); opacity: 0; }
 }
 @keyframes pop {
   0%, 100% { transform: scale(1); opacity: .7; }
@@ -260,9 +268,8 @@ section { padding: 84px 0 12px; scroll-margin-top: 84px; }
 .step-no {
   position: absolute; z-index: 1; top: 12px; left: 12px;
   display: inline-flex; align-items: center; justify-content: center;
-  min-width: 38px; height: 26px; padding: 0 6px; border-radius: 8px;
-  border: 1px solid rgba(219, 239, 144, .7);
-  background: rgba(219, 239, 144, .1);
+  min-width: 38px; height: 26px; padding: 0 6px; border: 0; border-radius: 8px;
+  background: rgba(219, 239, 144, .16);
   color: var(--lime-b); font-size: 12px; font-weight: 650; letter-spacing: .04em; line-height: 1;
 }
 .story figcaption {
