@@ -11,6 +11,19 @@
     video.addEventListener('play', () => { start.hidden = true; });
     video.addEventListener('ended', () => { start.hidden = false; });
   }
+  const reel = document.querySelector('#reel-video');
+  const reelStart = document.querySelector('.reel-play');
+  if (reel && reelStart) {
+    const playReel = async () => {
+      reelStart.hidden = true;
+      reel.controls = true;
+      try { await reel.play(); }
+      catch { reelStart.hidden = false; reel.controls = false; }
+    };
+    reelStart.addEventListener('click', playReel);
+    reel.addEventListener('play', () => { reelStart.hidden = true; });
+    reel.addEventListener('ended', () => { reelStart.hidden = false; reel.controls = false; });
+  }
   const rows = [...document.querySelectorAll('[data-time-row]')];
   if (!rows.length) return;
   const inputs = rows.flatMap(row => [...row.querySelectorAll('input')]);
