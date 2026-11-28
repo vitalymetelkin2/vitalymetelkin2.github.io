@@ -70,19 +70,63 @@
   }
   const flow = document.querySelector('.flow-steps');
   if (flow) {
+    const nav = flow.querySelector('.flow-nav');
+    const pip = nav.querySelector('.flow-pip');
     const tabs = [...flow.querySelectorAll('.flow-nav button')];
     const panels = [...flow.querySelectorAll('.flow-panel')];
-    const select = id => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let active = '';
+    let pipTop = null;
+    let flowTimer = 0;
+    const dotTop = btn => btn.getBoundingClientRect().top - nav.getBoundingClientRect().top + 18;
+    const placePip = (top, instant) => {
+      if (!pip) return;
+      const from = pipTop == null ? top : pip.offsetTop;
+      if (instant || reduce || pipTop == null || Math.abs(top - from) < 2) {
+        pip.style.transition = 'none';
+        pip.style.top = top + 'px';
+        pip.style.height = '11px';
+        pip.getBoundingClientRect();
+        pip.style.transition = '';
+        pipTop = top;
+        nav.classList.remove('is-flowing');
+        return;
+      }
+      clearTimeout(flowTimer);
+      const spanTop = Math.min(from, top);
+      const span = Math.abs(top - from) + 11;
+      pip.style.transition = 'none';
+      pip.style.top = from + 'px';
+      pip.style.height = '11px';
+      pip.getBoundingClientRect();
+      pip.style.transition = 'top .7s cubic-bezier(.45, .02, .15, 1), height .7s cubic-bezier(.45, .02, .15, 1)';
+      pip.style.top = spanTop + 'px';
+      pip.style.height = span + 'px';
+      nav.classList.add('is-flowing');
+      flowTimer = setTimeout(() => {
+        pip.style.top = top + 'px';
+        pip.style.height = '11px';
+        pipTop = top;
+        setTimeout(() => nav.classList.remove('is-flowing'), 700);
+      }, 320);
+    };
+    const select = (id, instant) => {
+      if (id === active && !instant) return;
+      active = id;
+      let current = null;
       tabs.forEach(tab => {
         const on = tab.getAttribute('aria-controls') === id;
-        if (on) tab.setAttribute('aria-current', 'true');
-        else tab.removeAttribute('aria-current');
+        if (on) {
+          tab.setAttribute('aria-current', 'true');
+          current = tab;
+        } else tab.removeAttribute('aria-current');
       });
+      if (current) placePip(dotTop(current), instant);
     };
     tabs.forEach(tab => {
       tab.addEventListener('click', () => {
         const panel = document.getElementById(tab.getAttribute('aria-controls'));
-        if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (panel) panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
       });
     });
     if ('IntersectionObserver' in window) {
@@ -92,6 +136,8 @@
       }, { threshold: [0.35, 0.6], rootMargin: '-18% 0px -40% 0px' });
       panels.forEach(panel => watch.observe(panel));
     }
+    select(tabs.find(tab => tab.getAttribute('aria-current') === 'true')?.getAttribute('aria-controls') || 'flow-1', true);
+    addEventListener('resize', () => { if (active) select(active, true); });
   }
   const pace = document.querySelector('.pace-row');
   if (pace) {
