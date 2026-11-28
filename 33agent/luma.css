@@ -144,7 +144,8 @@ section { padding: 84px 0 12px; scroll-margin-top: 84px; }
   letter-spacing: -0.045em;
   line-height: 1.12;
 }
-.hero h1 .mark {
+.hero h1 .mark,
+.section-heading h2 .mark {
   text-decoration: underline;
   text-decoration-color: #dbef90;
   text-decoration-thickness: 2px;
@@ -433,16 +434,24 @@ section { padding: 84px 0 12px; scroll-margin-top: 84px; }
 .plan[data-key="club"] .button,
 .plan[data-key="self"] .button {
   color: #1c2118;
-  background: linear-gradient(180deg, #f7f8f4 0%, #d5d9ce 100%);
-  box-shadow: inset 0 1px 0 #fff, 0 8px 18px rgba(22, 32, 8, .08);
+  background:
+    radial-gradient(130% 160% at 0% -20%, #fff 0%, rgba(255, 255, 255, .35) 28%, transparent 52%),
+    radial-gradient(90% 120% at 100% 140%, rgba(78, 90, 68, .42) 0%, transparent 58%),
+    linear-gradient(122deg, #f7f8f3 0%, #e4e8df 24%, #b7c0b0 58%, #8f998c 78%, #d5dbd0 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -1px 0 rgba(36, 44, 28, .16), 0 10px 22px rgba(22, 32, 8, .12);
 }
 .plan[data-key="club"] .button:hover,
 .plan[data-key="self"] .button:hover {
   color: #14180f;
-  background: linear-gradient(180deg, #fff 0%, #e4e7de 100%);
-  box-shadow: inset 0 1px 0 #fff, 0 8px 18px rgba(22, 32, 8, .1);
+  background:
+    radial-gradient(130% 160% at 8% -10%, #fff 0%, rgba(255, 255, 255, .4) 30%, transparent 54%),
+    radial-gradient(90% 120% at 100% 130%, rgba(96, 110, 82, .32) 0%, transparent 58%),
+    linear-gradient(122deg, #ffffff 0%, #eef1ea 26%, #c9d1c4 60%, #a4aea0 80%, #e3e8de 100%);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(36, 44, 28, .12), 0 12px 26px rgba(22, 32, 8, .16);
   animation: none;
 }
+.plan[data-key="club"] .button:hover::after,
+.plan[data-key="self"] .button:hover::after { animation: none; }
 .text-button {
   margin-top: 16px; padding: 0; border: 0; background: transparent;
   color: var(--lime-b); font-size: 15px; text-decoration: underline; text-underline-offset: 3px;
@@ -575,7 +584,7 @@ section { padding: 84px 0 12px; scroll-margin-top: 84px; }
 .plan:not([data-key="zoom"]) .plan-bottom p:not(.price) { color: #b7b7be; }
 .plan-bottom .button { width: 100%; margin-top: 16px; }
 
-.after-pricing { max-width: 640px; margin: 48px auto 0; text-align: center; }
+.after-pricing { max-width: 920px; margin: 48px auto 0; text-align: center; }
 .after-pricing > h3 { font-size: 28px; margin-bottom: 10px; }
 .after-pricing p { color: var(--muted); font-size: 17px; font-weight: 450; text-align: center; }
 .after-pricing a { color: var(--lime-b); }
@@ -612,6 +621,7 @@ html.light .day { color: #171910; }
 html.light .day .section-heading > p,
 html.light .day .after-pricing p,
 html.light .day .faq-item > button { color: #4e5548; }
+html.light .day .section-heading h2 .mark { text-decoration-color: #7d9a28; }
 html.light .day h2, html.light .day h3, html.light .day h4, html.light .day .price,
 html.light .day .faq-item.open > button,
 html.light .day .icon-board strong { color: #14180f; }
@@ -762,7 +772,7 @@ html, .site-bg, .site-bg .orb,
   .hero h1 { font-size: 34px; line-height: 1.2; }
   .hero h1 br { display: none; }
   .hero h1 .mark, .hero h1 .accent { white-space: nowrap; }
-  .hero h1 .mark { text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .hero h1 .mark, .section-heading h2 .mark { text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .hero .intro { font-size: 16px; }
   .hero .button, .final-cta .button { width: 100%; max-width: none; min-height: 64px; padding: 0 22px; font-size: 17px; }
   .reel { border-radius: 18px; }
