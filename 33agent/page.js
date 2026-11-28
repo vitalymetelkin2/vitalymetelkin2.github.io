@@ -79,6 +79,37 @@
     addEventListener('scroll', syncHeader, { passive: true });
     addEventListener('resize', syncHeader);
   }
+  const pace = document.querySelector('.pace-row');
+  if (pace) {
+    const clocks = [...pace.querySelectorAll('[data-count]')];
+    const paint = (node, minutes) => {
+      if (node.dataset.unit === 'hm') {
+        const hours = Math.floor(minutes / 60);
+        const mins = minutes % 60;
+        node.textContent = hours + ' ч ' + mins + ' мин';
+      } else node.textContent = minutes + ' мин';
+    };
+    clocks.forEach(node => paint(node, 0));
+    const run = () => {
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const started = performance.now();
+      const duration = 850;
+      const tick = now => {
+        const t = reduce ? 1 : Math.min(1, (now - started) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        clocks.forEach(node => paint(node, Math.round(Number(node.dataset.count) * eased)));
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    if (!('IntersectionObserver' in window)) run();
+    else {
+      const watch = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) { run(); watch.disconnect(); }
+      }, { threshold: 0.45 });
+      watch.observe(pace);
+    }
+  }
   const rows = [...document.querySelectorAll('[data-time-row]')];
   if (!rows.length) return;
   const inputs = rows.flatMap(row => [...row.querySelectorAll('input')]);

@@ -147,8 +147,8 @@ section { padding: 84px 0 12px; scroll-margin-top: 84px; }
 .hero h1 .mark {
   text-decoration: underline;
   text-decoration-color: #dbef90;
-  text-decoration-thickness: 6px;
-  text-underline-offset: 8px;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
   text-decoration-skip-ink: none;
 }
 .hero h1 .accent { color: #dbef90; font-style: italic; }
@@ -161,7 +161,7 @@ section { padding: 84px 0 12px; scroll-margin-top: 84px; }
   line-height: 1.5;
 }
 .hero-copy > p:last-child { margin-top: 28px; }
-.hero .button { min-height: 72px; padding: 0 48px; font-size: 18px; }
+.hero .button, .final-cta .button { min-height: 72px; padding: 0 48px; font-size: 18px; }
 .reel {
   width: min(920px, 100%);
   margin: 8px auto 28px;
@@ -217,16 +217,16 @@ section { padding: 84px 0 12px; scroll-margin-top: 84px; }
 .viz .ink { stroke-dasharray: 30; animation: write 2.8s ease-in-out infinite; }
 .viz .ink.d2 { animation-delay: .2s; }
 .viz .ink.d3 { animation-delay: .4s; }
-.viz .lens { transform-box: fill-box; transform-origin: center; animation: look 2.8s ease-in-out infinite; }
-.viz .spark { transform-box: fill-box; transform-origin: center; animation: pop 2.4s ease-in-out infinite; }
-.viz .spark.s2 { animation-delay: .35s; }
-.viz .spark.s3 { animation-delay: .7s; }
+.viz .note { transform-box: fill-box; transform-origin: center; animation: arrive 2.8s ease-in-out infinite; }
+.viz .n1 { --x: -16px; --y: 8px; }
+.viz .n2 { --x: 0px; --y: -14px; animation-delay: .16s; }
+.viz .n3 { --x: 16px; --y: 8px; animation-delay: .32s; }
+.viz .up { transform-box: fill-box; transform-origin: center bottom; animation: send 2.2s ease-in-out infinite; }
 .viz .dot, .viz .ring { transform-box: fill-box; transform-origin: center; animation: pop 2.4s ease-in-out infinite; }
 .viz .frame { transform-box: fill-box; transform-origin: center; animation: lift 2.6s ease-in-out infinite; }
 .viz .f2 { animation-delay: .25s; }
 .viz .f3 { animation-delay: .5s; }
 .viz .ring { animation-duration: 2.6s; }
-.viz .sheet { animation: slide 2.8s ease-in-out infinite; }
 .viz .bar { transform-box: fill-box; transform-origin: center bottom; animation: rise 2.4s ease-in-out infinite; }
 .viz .b2 { animation-delay: .15s; }
 .viz .b3 { animation-delay: .3s; }
@@ -236,9 +236,14 @@ section { padding: 84px 0 12px; scroll-margin-top: 84px; }
   0% { stroke-dashoffset: 30; }
   45%, 100% { stroke-dashoffset: 0; }
 }
-@keyframes look {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(5px, 3px); }
+@keyframes arrive {
+  0%, 100% { transform: translate(var(--x), var(--y)); opacity: .3; }
+  42%, 72% { transform: translate(0, 0); opacity: 1; }
+}
+@keyframes send {
+  0% { transform: translateY(10px); opacity: 0; }
+  28%, 62% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-14px); opacity: 0; }
 }
 @keyframes pop {
   0%, 100% { transform: scale(1); opacity: .7; }
@@ -248,17 +253,17 @@ section { padding: 84px 0 12px; scroll-margin-top: 84px; }
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-3px); }
 }
-@keyframes slide {
-  0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(4px); }
-}
 @keyframes rise {
   0%, 100% { transform: scaleY(.82); }
   50% { transform: scaleY(1); }
 }
 .step-no {
-  position: absolute; z-index: 1; top: 14px; left: 16px;
-  color: var(--lime-b); font-size: 13px; font-weight: 650; letter-spacing: .06em; line-height: 1;
+  position: absolute; z-index: 1; top: 12px; left: 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 38px; height: 26px; padding: 0 6px; border-radius: 8px;
+  border: 1px solid rgba(219, 239, 144, .7);
+  background: rgba(219, 239, 144, .1);
+  color: var(--lime-b); font-size: 12px; font-weight: 650; letter-spacing: .04em; line-height: 1;
 }
 .story figcaption {
   margin: 0; padding: 0 18px 18px; text-align: center;
@@ -274,7 +279,7 @@ section { padding: 84px 0 12px; scroll-margin-top: 84px; }
   backdrop-filter: blur(6px) saturate(1.1);
   -webkit-backdrop-filter: blur(6px) saturate(1.1);
 }
-.pace-row strong { display: block; font-size: clamp(32px, 3vw, 46px); font-weight: 600; letter-spacing: -0.045em; line-height: 1.05; }
+.pace-row strong { display: block; font-size: clamp(32px, 3vw, 46px); font-weight: 600; letter-spacing: -0.045em; line-height: 1.05; font-variant-numeric: tabular-nums; }
 .pace-row span { display: block; margin-top: 10px; color: #c8c8ce; font-size: 15px; font-weight: 450; }
 .pace-row > div.pace-accent { background: rgba(219, 239, 144, .07); }
 .pace-accent span { color: #e7f4b4; }
@@ -319,26 +324,13 @@ section { padding: 84px 0 12px; scroll-margin-top: 84px; }
   0% { transform: translateX(-190%) skewX(-18deg); }
   100% { transform: translateX(320%) skewX(-18deg); }
 }
-.plan[data-key="club"] .button {
-  color: #f3f6ec;
-  background:
-    radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, .16), transparent 42%),
-    linear-gradient(155deg, #46503c 0%, #2a3124 58%, #1c2218 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 10px 24px rgba(0, 0, 0, .16);
-}
-.plan[data-key="club"] .button:hover {
-  color: #fff;
-  background:
-    radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, .22), transparent 46%),
-    linear-gradient(155deg, #556248 0%, #343c2c 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 0 0 0 rgba(0, 0, 0, 0);
-  animation: none;
-}
+.plan[data-key="club"] .button,
 .plan[data-key="self"] .button {
   color: #1c2118;
   background: linear-gradient(180deg, #f7f8f4 0%, #d5d9ce 100%);
   box-shadow: inset 0 1px 0 #fff, 0 8px 18px rgba(22, 32, 8, .08);
 }
+.plan[data-key="club"] .button:hover,
 .plan[data-key="self"] .button:hover {
   color: #14180f;
   background: linear-gradient(180deg, #fff 0%, #e4e7de 100%);
