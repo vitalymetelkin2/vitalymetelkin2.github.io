@@ -56,6 +56,14 @@
       faqItems.forEach(other => setOpen(other, open && other === item));
     });
   });
+  const pricing = document.querySelector('#pricing');
+  const header = document.querySelector('.site-header');
+  if (pricing && header) {
+    const syncHeader = () => header.classList.toggle('on-light', pricing.getBoundingClientRect().top <= header.offsetHeight);
+    syncHeader();
+    addEventListener('scroll', syncHeader, { passive: true });
+    addEventListener('resize', syncHeader);
+  }
   const rows = [...document.querySelectorAll('[data-time-row]')];
   if (!rows.length) return;
   const inputs = rows.flatMap(row => [...row.querySelectorAll('input')]);
