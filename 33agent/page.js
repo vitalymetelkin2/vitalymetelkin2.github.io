@@ -35,22 +35,27 @@
       watch.observe(flow);
     }
   }
-  const panel = document.querySelector('.faq-panel');
   const faqItems = [...document.querySelectorAll('.faq-item')];
-  if (panel && faqItems.length) {
-    const show = item => {
-      panel.textContent = item.dataset.answer || '';
-      panel.classList.remove('on');
-      void panel.offsetWidth;
-      panel.classList.add('on');
-      faqItems.forEach(other => other.classList.toggle('on', other === item));
-    };
-    faqItems.forEach(item => {
-      item.addEventListener('mouseenter', () => show(item));
-      item.addEventListener('focus', () => show(item));
-      item.addEventListener('click', () => show(item));
+  const hoverOpen = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const setOpen = (item, open) => {
+    item.classList.toggle('open', open);
+    const button = item.querySelector('button');
+    if (button) button.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  faqItems.forEach(item => {
+    const button = item.querySelector('button');
+    if (!button) return;
+    const openThis = () => faqItems.forEach(other => setOpen(other, other === item));
+    if (hoverOpen) {
+      button.addEventListener('mouseenter', openThis);
+      button.addEventListener('focus', openThis);
+    }
+    button.addEventListener('click', event => {
+      if (hoverOpen && event.detail !== 0) return;
+      const open = !item.classList.contains('open');
+      faqItems.forEach(other => setOpen(other, open && other === item));
     });
-  }
+  });
   const rows = [...document.querySelectorAll('[data-time-row]')];
   if (!rows.length) return;
   const inputs = rows.flatMap(row => [...row.querySelectorAll('input')]);
