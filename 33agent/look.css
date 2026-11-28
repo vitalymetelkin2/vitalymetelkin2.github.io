@@ -323,6 +323,7 @@ body.locked { overflow: hidden; }
   .hero-copy { width: calc(100% - 32px); margin: 0 0 36px 16px; }
   .top { padding: 16px; }
   .nav a:not(.pill) { display: none; }
+  .stage-head, .rates-head { flex-direction: column; align-items: flex-start; gap: 6px; }
   .mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: 240px 180px 180px; }
   .tile.egor { grid-row: auto; grid-column: 1 / -1; min-height: 320px; }
   .tile.c { grid-column: 1 / -1; }
@@ -330,5 +331,9 @@ body.locked { overflow: hidden; }
   h1 { font-size: clamp(40px, 12vw, 64px); }
 }
 @media (max-width: 700px) {
-  .hero-film { height: 140%; object-position: 70% top; }
+  .hero-film { height: 152%; object-position: 64% top; }
+  .hero-scrim {
+    background:
+      linear-gradient(to top, #07080d 0%, #07080d 18%, rgba(7, 8, 13, .62) 38%, rgba(7, 8, 13, .08) 58%, rgba(7, 8, 13, .42) 100%);
+  }
 }
