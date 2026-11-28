@@ -24,6 +24,24 @@
     reel.addEventListener('play', () => { reelStart.hidden = true; });
     reel.addEventListener('ended', () => { reelStart.hidden = false; reel.controls = false; });
   }
+  const flow = document.querySelector('.flow');
+  if (flow) {
+    const reveal = () => flow.classList.add('shown');
+    if (!('IntersectionObserver' in window)) reveal();
+    else {
+      const watch = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) { reveal(); watch.disconnect(); }
+      }, { threshold: 0.3 });
+      watch.observe(flow);
+    }
+  }
+  const hoverFaq = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  document.querySelectorAll('.faq-item').forEach(item => {
+    if (!hoverFaq) return;
+    item.addEventListener('mouseenter', () => { item.open = true; });
+    item.addEventListener('mouseleave', () => { if (!item.matches(':focus-within')) item.open = false; });
+    item.addEventListener('click', event => { if (event.detail !== 0) event.preventDefault(); });
+  });
   const rows = [...document.querySelectorAll('[data-time-row]')];
   if (!rows.length) return;
   const inputs = rows.flatMap(row => [...row.querySelectorAll('input')]);
