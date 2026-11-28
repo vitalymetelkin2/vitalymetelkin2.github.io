@@ -223,12 +223,19 @@ section { padding: 84px 0 12px; scroll-margin-top: 84px; }
 .viz .r4 { animation-delay: .36s; }
 .viz .r5 { animation-delay: .48s; }
 .viz .bulb { transform-box: fill-box; transform-origin: center; animation: glow 1.8s ease-in-out infinite; }
-.viz .plane { transform-box: fill-box; transform-origin: center; animation: fly 2.4s ease-in-out infinite; }
-.viz .trail { animation: dash 2.4s linear infinite; }
+.viz .cut { transform-box: fill-box; transform-origin: left center; animation: lay 2.6s ease-in-out infinite; }
+.viz .c2 { animation-delay: .22s; }
+.viz .c3 { animation-delay: .44s; }
+.viz .head { transform-box: fill-box; transform-origin: center; animation: scrub 2.6s ease-in-out infinite alternate; }
+.viz .wave { stroke-dasharray: 96; animation: draw 2.6s ease-in-out infinite; }
+.viz .shot { transform-box: fill-box; transform-origin: center; animation: launch 2.8s ease-in-out infinite; }
+.viz .s1 { --x: 42px; --y: -16px; }
+.viz .s2 { --x: 64px; --y: 4px; animation-delay: .4s; }
+.viz .s3 { --x: 40px; --y: 22px; animation-delay: .8s; }
+.viz .app { transform-box: fill-box; transform-origin: center; animation: land 2.8s ease-in-out infinite; }
+.viz .a2 { animation-delay: .4s; }
+.viz .a3 { animation-delay: .8s; }
 .viz .dot, .viz .ring { transform-box: fill-box; transform-origin: center; animation: pop 2.4s ease-in-out infinite; }
-.viz .frame { transform-box: fill-box; transform-origin: center; animation: lift 2.6s ease-in-out infinite; }
-.viz .f2 { animation-delay: .25s; }
-.viz .f3 { animation-delay: .5s; }
 .viz .ring { animation-duration: 2.6s; }
 .viz .bar { transform-box: fill-box; transform-origin: center bottom; animation: rise 2.4s ease-in-out infinite; }
 .viz .b2 { animation-delay: .15s; }
@@ -247,19 +254,32 @@ section { padding: 84px 0 12px; scroll-margin-top: 84px; }
   0%, 100% { opacity: .45; }
   40%, 62% { opacity: 1; }
 }
-@keyframes fly {
-  0% { transform: translate(-16px, 12px); opacity: 0; }
-  18% { opacity: 1; }
-  70% { transform: translate(18px, -14px); opacity: 1; }
-  100% { transform: translate(26px, -18px); opacity: 0; }
+@keyframes lay {
+  0% { transform: scaleX(0); opacity: .15; }
+  32%, 78% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: .35; }
+}
+@keyframes scrub {
+  0% { transform: translateX(-30px); }
+  100% { transform: translateX(30px); }
+}
+@keyframes draw {
+  0% { stroke-dashoffset: 96; }
+  60%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes launch {
+  0% { transform: translate(0, 0) scale(.85); opacity: 0; }
+  16% { opacity: 1; }
+  68% { transform: translate(var(--x), var(--y)) scale(.42); opacity: 1; }
+  100% { transform: translate(var(--x), var(--y)) scale(.28); opacity: 0; }
+}
+@keyframes land {
+  0%, 28%, 100% { opacity: .4; }
+  55%, 78% { opacity: 1; }
 }
 @keyframes pop {
   0%, 100% { transform: scale(1); opacity: .7; }
   50% { transform: scale(1.06); opacity: 1; }
-}
-@keyframes lift {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-3px); }
 }
 @keyframes rise {
   0%, 100% { transform: scaleY(.82); }
