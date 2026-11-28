@@ -37,6 +37,50 @@
     flowVideo.addEventListener('play', () => { flowPlay.hidden = true; });
     flowVideo.addEventListener('ended', () => { flowPlay.hidden = false; flowVideo.controls = false; });
   }
+  const pub = document.querySelector('.mock-pub');
+  if (pub && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const cards = [...pub.querySelectorAll('li')];
+    const cursor = pub.querySelector('.pub-cursor');
+    let index = 0;
+    let running = false;
+    const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+    const place = card => {
+      const box = pub.getBoundingClientRect();
+      const spot = card.querySelector('.brand').getBoundingClientRect();
+      cursor.style.left = (spot.left - box.left + spot.width / 2 - 4) + 'px';
+      cursor.style.top = (spot.top - box.top + spot.height / 2 - 2) + 'px';
+    };
+    const round = async () => {
+      if (running) return;
+      running = true;
+      cursor.classList.add('on');
+      while (pub.isConnected) {
+        const card = cards[index];
+        place(card);
+        await wait(640);
+        cursor.classList.add('down');
+        card.classList.add('hit');
+        await wait(150);
+        cursor.classList.remove('down');
+        card.classList.remove('hit');
+        card.classList.add('loading');
+        await wait(1600);
+        card.classList.remove('loading');
+        index = (index + 1) % cards.length;
+        await wait(220);
+      }
+    };
+    if ('IntersectionObserver' in window) {
+      const watch = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) round();
+      }, { threshold: 0.45 });
+      watch.observe(pub);
+    } else round();
+    addEventListener('resize', () => {
+      const card = cards.find(item => item.classList.contains('loading')) || cards[index];
+      if (card) place(card);
+    });
+  }
   const faqItems = [...document.querySelectorAll('.faq-item')];
   const hoverOpen = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const setOpen = (item, open) => {
