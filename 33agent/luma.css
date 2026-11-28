@@ -297,13 +297,13 @@ section { padding: 84px 0 12px; scroll-margin-top: 84px; }
   color: #fff; font-size: 16px; font-weight: 500; line-height: 1.35; letter-spacing: -0.02em;
 }
 .flow-steps { display: grid; grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); gap: 48px; align-items: start; }
-.flow-nav { position: sticky; top: 96px; list-style: none; margin: 0; padding: 6px 0 6px 22px; display: grid; gap: 4px; border-left: 1px solid rgba(219, 239, 144, .28); }
-.flow-pip { position: absolute; left: -6px; top: 32px; z-index: 2; width: 11px; height: 11px; border-radius: 999px; background: var(--lime-b); box-shadow: 0 0 0 5px rgba(219, 239, 144, .16); pointer-events: none; }
-.flow-nav.is-flowing .flow-pip { background: linear-gradient(180deg, rgba(219, 239, 144, .25), var(--lime-b) 46%, rgba(219, 239, 144, .25)); box-shadow: 0 0 18px rgba(219, 239, 144, .45); }
+.flow-nav { position: sticky; top: 96px; list-style: none; margin: 0; padding: 6px 0 6px 22px; display: grid; gap: 4px; }
+.flow-track { position: absolute; left: -1px; width: 2px; background: rgba(219, 239, 144, .28); pointer-events: none; }
+.flow-pip { position: absolute; left: -4px; top: 32px; z-index: 2; width: 8px; height: 8px; border-radius: 999px; background: var(--lime-b); pointer-events: none; }
 .flow-stage { display: grid; gap: 92px; }
 .flow-panel { scroll-margin-top: 96px; }
 .flow-nav button { position: relative; display: block; width: 100%; padding: 14px 8px 14px 0; border: 0; background: transparent; color: #8e8e96; text-align: left; cursor: pointer; }
-.flow-nav button::before { content: ""; position: absolute; left: -27px; top: 22px; width: 9px; height: 9px; border-radius: 50%; background: #3c4034; }
+.flow-nav button::before { content: ""; position: absolute; left: -26px; top: 22px; width: 8px; height: 8px; border-radius: 50%; background: #3c4034; }
 .flow-nav button[aria-current="true"] { color: #fff; }
 .flow-nav button[aria-current="true"]::before { opacity: 0; }
 .flow-kicker { display: block; color: var(--lime-b); font-size: 12px; font-weight: 650; letter-spacing: .12em; }
@@ -353,6 +353,16 @@ section { padding: 84px 0 12px; scroll-margin-top: 84px; }
 .mock-script li:first-child { background: #eef5d4; }
 .mock-script i { font-style: normal; color: #6d6c67; font-size: 12px; }
 .mock-out, .mock-note { margin: 12px 0 0; color: #6d6c67; font-size: 13px; font-weight: 500; }
+.mock-player { position: relative; margin-top: 16px; border-radius: 16px; overflow: hidden; background: #111; aspect-ratio: 16 / 9; }
+.mock-player video { display: block; width: 100%; height: 100%; object-fit: cover; background: #111; }
+.flow-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; padding: 0; border: 0; border-radius: 50%; background: #fff; cursor: pointer; display: grid; place-items: center; }
+.flow-play[hidden] { display: none; }
+.mock-pub { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 12px; margin-top: 16px; }
+.mock-pub img { width: 100%; height: 100%; min-height: 132px; object-fit: cover; border-radius: 14px; display: block; }
+.mock-pub ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.mock-pub li { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #fff; border-radius: 14px; padding: 12px 14px; }
+.mock-pub b { font-size: 15px; font-weight: 650; }
+.mock-pub span { color: #4a6410; font-size: 13px; font-weight: 650; }
 .pace > h2 { text-align: center; margin-bottom: 22px; }
 .pace > p { margin-top: 16px; text-align: center; color: var(--muted); font-size: 15px; }
 .pace-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
@@ -757,7 +767,8 @@ html, .site-bg, .site-bg .orb,
   .plan-lead { font-size: 16px; }
   .final-cta > h2, #questions > h2, .section-heading h2, .flow-section > h2, .flow-panel h3 { font-size: 30px; }
   .flow-steps { gap: 20px; }
-  .flow-nav { position: relative; padding-left: 18px; }
+  .flow-nav { position: relative; }
+  .mock-pub { grid-template-columns: 1fr; }
   .mock-clips { overflow-x: auto; }
   .mock-clips li { flex-basis: 132px; }
   .flow-stage { gap: 48px; }

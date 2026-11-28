@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>33 АГЕНТ — ИИ-продюсер для твоего блога</title><meta name="description" content="ИИ-продюсер находит идеи, пишет сценарии и создаёт ролики. Понятное описание работы, обучения и трёх вариантов запуска."><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="luma.css?v=29"><script defer src="simple.js?v=3"></script><script defer src="page.js?v=15"></script></head>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>33 АГЕНТ — ИИ-продюсер для твоего блога</title><meta name="description" content="ИИ-продюсер находит идеи, пишет сценарии и создаёт ролики. Понятное описание работы, обучения и трёх вариантов запуска."><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="luma.css?v=30"><script defer src="simple.js?v=3"></script><script defer src="page.js?v=16"></script></head>
 <body><div class="site-bg" aria-hidden="true"><span class="orb a"></span><span class="orb b"></span><span class="orb c"></span><span class="orb d"></span></div><a class="skip" href="#main">Перейти к содержанию</a>
 <header class="site-header"><a class="brand" href="#">33 АГЕНТ</a><nav aria-label="Основное меню"><a href="#egor">Как работает</a><a href="#pricing">Что входит</a><a href="#questions">Вопросы</a></nav></header>
 <main id="main">
@@ -7,6 +7,7 @@
  <section class="reading flow-section" id="egor" aria-labelledby="flow-1-title">
 <div class="flow-steps">
 <ol class="flow-nav">
+<li class="flow-track" aria-hidden="true"></li>
 <li class="flow-pip" aria-hidden="true"></li>
 <li><button type="button" aria-controls="flow-1" aria-current="true"><span class="flow-kicker">01</span><strong>Даёшь задачу</strong><span>Тема и аудитория</span></button></li>
 <li><button type="button" aria-controls="flow-2"><span class="flow-kicker">02</span><strong>Агент собирает ролик</strong><span>Кадры, монтаж и надписи</span></button></li>
@@ -37,13 +38,11 @@
 <ul class="flow-points"><li>Кадры, монтаж, музыка и надписи</li><li>Готовый ролик для просмотра</li><li>Монтаж делает агент</li></ul>
 <div class="mock">
 <div class="mock-you"><span>Ты</span><p>Собери из этого ролик</p></div>
-<div class="mock-agent"><i aria-hidden="true">А</i><div><b>Агент</b><p>Собрал кадры, монтаж, музыку и надписи.</p></div></div>
-<ul class="mock-rows">
-<li><em>Кадры</em><span>Три коротких фрагмента утра</span></li>
-<li><em>Монтаж</em><span>Склейка по ритму речи</span></li>
-<li><em>Музыка</em><span>Тихий трек под голос</span></li>
-<li><em>Надписи</em><span>Текст захода на экране</span></li>
-</ul>
+<div class="mock-agent"><i aria-hidden="true">А</i><div><b>Агент</b><p>Собрал ролик. Можно смотреть.</p></div></div>
+<div class="mock-player">
+<video id="flow-video" playsinline preload="metadata" poster="assets/agents-landscape-poster.jpg"><source src="https://33agent.ru/agents/next/assets/agents-landscape.mp4" type="video/mp4"></video>
+<button class="flow-play" type="button" aria-label="Смотреть ролик"><span class="play-disc" aria-hidden="true"></span></button>
+</div>
 </div>
 </article>
 <article class="flow-panel" id="flow-3">
@@ -53,16 +52,13 @@
 <div class="mock">
 <div class="mock-you"><span>Ты</span><p>Покажи ролик перед публикацией</p></div>
 <div class="mock-agent"><i aria-hidden="true">А</i><div><b>Агент</b><p>Ролик готов. На площадки он уйдёт только после твоего согласия.</p></div></div>
-<div class="mock-script">
-<p class="mock-kicker">Пример ролика</p>
-<h4>Утренняя рутина</h4>
-<ol>
-<li><b>Заход</b><i>0:00</i><span>Надпись: «Первые 10 минут утра»</span></li>
-<li><b>Показ</b><i>0:04</i><span>Кадры рутины, без закадрового текста</span></li>
-<li><b>Вывод</b><i>0:12</i><span>Надпись с одной мыслью</span></li>
-<li><b>Вопрос</b><i>0:18</i><span>Просьба ответить в комментариях</span></li>
-</ol>
-<p class="mock-out">Инстаграм, Ютуб и ТикТок — после твоего «можно»</p>
+<div class="mock-pub">
+<img src="assets/agents-landscape-poster.jpg" alt="Кадр ролика перед публикацией">
+<ul>
+<li><b>Инстаграм</b><span>после согласия</span></li>
+<li><b>Ютуб</b><span>после согласия</span></li>
+<li><b>ТикТок</b><span>после согласия</span></li>
+</ul>
 </div>
 </div>
 </article>

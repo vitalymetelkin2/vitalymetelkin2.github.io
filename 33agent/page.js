@@ -24,6 +24,19 @@
     reel.addEventListener('play', () => { reelStart.hidden = true; });
     reel.addEventListener('ended', () => { reelStart.hidden = false; reel.controls = false; });
   }
+  const flowVideo = document.querySelector('#flow-video');
+  const flowPlay = document.querySelector('.flow-play');
+  if (flowVideo && flowPlay) {
+    const playFlow = async () => {
+      flowPlay.hidden = true;
+      flowVideo.controls = true;
+      try { await flowVideo.play(); }
+      catch { flowPlay.hidden = false; flowVideo.controls = false; }
+    };
+    flowPlay.addEventListener('click', playFlow);
+    flowVideo.addEventListener('play', () => { flowPlay.hidden = true; });
+    flowVideo.addEventListener('ended', () => { flowPlay.hidden = false; flowVideo.controls = false; });
+  }
   const faqItems = [...document.querySelectorAll('.faq-item')];
   const hoverOpen = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const setOpen = (item, open) => {
@@ -71,44 +84,54 @@
   const flow = document.querySelector('.flow-steps');
   if (flow) {
     const nav = flow.querySelector('.flow-nav');
+    const track = nav.querySelector('.flow-track');
     const pip = nav.querySelector('.flow-pip');
     const tabs = [...flow.querySelectorAll('.flow-nav button')];
     const panels = [...flow.querySelectorAll('.flow-panel')];
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let active = '';
-    let pipTop = null;
+    let pipCenter = null;
     let flowTimer = 0;
-    const dotTop = btn => btn.getBoundingClientRect().top - nav.getBoundingClientRect().top + 18;
-    const placePip = (top, instant) => {
+    const centerOf = btn => btn.getBoundingClientRect().top - nav.getBoundingClientRect().top + 26;
+    const placeTrack = () => {
+      if (!track || !tabs.length) return;
+      const start = centerOf(tabs[0]);
+      const end = centerOf(tabs[tabs.length - 1]);
+      track.style.top = start + 'px';
+      track.style.height = Math.max(end - start, 0) + 'px';
+    };
+    const paintDot = center => {
+      pip.style.transition = 'none';
+      pip.style.left = '-4px';
+      pip.style.width = '8px';
+      pip.style.height = '8px';
+      pip.style.borderRadius = '999px';
+      pip.style.top = (center - 4) + 'px';
+      pip.getBoundingClientRect();
+      pip.style.transition = '';
+      pipCenter = center;
+    };
+    const placePip = (center, instant) => {
       if (!pip) return;
-      const from = pipTop == null ? top : pip.offsetTop;
-      if (instant || reduce || pipTop == null || Math.abs(top - from) < 2) {
-        pip.style.transition = 'none';
-        pip.style.top = top + 'px';
-        pip.style.height = '11px';
-        pip.getBoundingClientRect();
-        pip.style.transition = '';
-        pipTop = top;
-        nav.classList.remove('is-flowing');
+      if (instant || reduce || pipCenter == null || Math.abs(center - pipCenter) < 2) {
+        paintDot(center);
         return;
       }
       clearTimeout(flowTimer);
-      const spanTop = Math.min(from, top);
-      const span = Math.abs(top - from) + 11;
+      const from = pipCenter;
+      const spanTop = Math.min(from, center);
+      const span = Math.abs(center - from);
       pip.style.transition = 'none';
-      pip.style.top = from + 'px';
-      pip.style.height = '11px';
+      pip.style.left = '-1px';
+      pip.style.width = '2px';
+      pip.style.height = '2px';
+      pip.style.borderRadius = '1px';
+      pip.style.top = (from - 1) + 'px';
       pip.getBoundingClientRect();
-      pip.style.transition = 'top .7s cubic-bezier(.45, .02, .15, 1), height .7s cubic-bezier(.45, .02, .15, 1)';
+      pip.style.transition = 'top .5s cubic-bezier(.4, 0, .2, 1), height .5s cubic-bezier(.4, 0, .2, 1)';
       pip.style.top = spanTop + 'px';
-      pip.style.height = span + 'px';
-      nav.classList.add('is-flowing');
-      flowTimer = setTimeout(() => {
-        pip.style.top = top + 'px';
-        pip.style.height = '11px';
-        pipTop = top;
-        setTimeout(() => nav.classList.remove('is-flowing'), 700);
-      }, 320);
+      pip.style.height = Math.max(span, 2) + 'px';
+      flowTimer = setTimeout(() => paintDot(center), 500);
     };
     const select = (id, instant) => {
       if (id === active && !instant) return;
@@ -121,7 +144,7 @@
           current = tab;
         } else tab.removeAttribute('aria-current');
       });
-      if (current) placePip(dotTop(current), instant);
+      if (current) placePip(centerOf(current), instant);
     };
     tabs.forEach(tab => {
       tab.addEventListener('click', () => {
@@ -136,8 +159,12 @@
       }, { threshold: [0.35, 0.6], rootMargin: '-18% 0px -40% 0px' });
       panels.forEach(panel => watch.observe(panel));
     }
+    placeTrack();
     select(tabs.find(tab => tab.getAttribute('aria-current') === 'true')?.getAttribute('aria-controls') || 'flow-1', true);
-    addEventListener('resize', () => { if (active) select(active, true); });
+    addEventListener('resize', () => {
+      placeTrack();
+      if (active) select(active, true);
+    });
   }
   const pace = document.querySelector('.pace-row');
   if (pace) {
