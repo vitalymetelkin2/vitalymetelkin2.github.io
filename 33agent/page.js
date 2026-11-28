@@ -35,13 +35,22 @@
       watch.observe(flow);
     }
   }
-  const hoverFaq = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  document.querySelectorAll('.faq-item').forEach(item => {
-    if (!hoverFaq) return;
-    item.addEventListener('mouseenter', () => { item.open = true; });
-    item.addEventListener('mouseleave', () => { if (!item.matches(':focus-within')) item.open = false; });
-    item.addEventListener('click', event => { if (event.detail !== 0) event.preventDefault(); });
-  });
+  const panel = document.querySelector('.faq-panel');
+  const faqItems = [...document.querySelectorAll('.faq-item')];
+  if (panel && faqItems.length) {
+    const show = item => {
+      panel.textContent = item.dataset.answer || '';
+      panel.classList.remove('on');
+      void panel.offsetWidth;
+      panel.classList.add('on');
+      faqItems.forEach(other => other.classList.toggle('on', other === item));
+    };
+    faqItems.forEach(item => {
+      item.addEventListener('mouseenter', () => show(item));
+      item.addEventListener('focus', () => show(item));
+      item.addEventListener('click', () => show(item));
+    });
+  }
   const rows = [...document.querySelectorAll('[data-time-row]')];
   if (!rows.length) return;
   const inputs = rows.flatMap(row => [...row.querySelectorAll('input')]);
