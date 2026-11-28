@@ -586,6 +586,7 @@ section { padding: 84px 0 12px; scroll-margin-top: 84px; }
 .price { font-size: 34px; font-weight: 650; letter-spacing: -0.04em; line-height: 1.1; }
 .plan-bottom p:not(.price) { margin-top: 6px; font-size: 14px; }
 .plan-bottom p.installment { margin-top: 8px; font-size: 15px; font-weight: 650; letter-spacing: -0.02em; }
+.plan-bottom p.installment span { text-decoration: underline; text-decoration-color: #7d9a28; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-skip-ink: none; }
 .plan:not([data-key="zoom"]) .plan-bottom p:not(.price) { color: #b7b7be; }
 .plan-bottom .button { width: 100%; margin-top: 16px; }
 
