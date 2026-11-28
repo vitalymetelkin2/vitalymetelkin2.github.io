@@ -378,7 +378,7 @@ section { padding: 84px 0 12px; scroll-margin-top: 84px; }
 .mock-pub li.loading .pub-note { color: #6d8608; }
 .pace > h2 { text-align: center; margin-bottom: 22px; }
 .pace-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 18px; align-items: center; margin-top: 28px; }
-.pace-row .pace-dash { margin: 0; color: #f4f4f6; font-size: clamp(36px, 4vw, 52px); font-weight: 450; line-height: 1; }
+.pace-row .pace-or { margin: 0; color: #d7d7dc; font-size: 22px; font-weight: 550; line-height: 1; }
 .pace-row > div {
   border: 0; border-radius: 28px;
   padding: 32px 16px; text-align: center;
