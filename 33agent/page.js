@@ -44,11 +44,22 @@
     let index = 0;
     let running = false;
     const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+    const noteOf = card => card.querySelector('.pub-note');
     const place = card => {
       const box = pub.getBoundingClientRect();
       const spot = card.querySelector('.brand').getBoundingClientRect();
-      cursor.style.left = (spot.left - box.left + spot.width / 2 - 4) + 'px';
-      cursor.style.top = (spot.top - box.top + spot.height / 2 - 2) + 'px';
+      const size = cursor.getBoundingClientRect().width || 68;
+      const tipX = size * (4 / 32);
+      const tipY = size * (2 / 32);
+      cursor.style.left = (spot.left - box.left + spot.width / 2 - tipX) + 'px';
+      cursor.style.top = (spot.top - box.top + spot.height / 2 - tipY) + 'px';
+    };
+    const reset = () => {
+      cards.forEach(card => {
+        card.classList.remove('loading', 'done', 'gone', 'hit');
+        const note = noteOf(card);
+        if (note) note.textContent = 'после согласия';
+      });
     };
     const round = async () => {
       if (running) return;
@@ -57,17 +68,34 @@
       while (pub.isConnected) {
         const card = cards[index];
         place(card);
-        await wait(640);
+        await wait(780);
         cursor.classList.add('down');
         card.classList.add('hit');
-        await wait(150);
+        await wait(170);
         cursor.classList.remove('down');
         card.classList.remove('hit');
+        const note = noteOf(card);
+        if (note) note.textContent = 'загрузка';
         card.classList.add('loading');
-        await wait(1600);
+        await wait(1200);
         card.classList.remove('loading');
-        index = (index + 1) % cards.length;
-        await wait(220);
+        card.classList.add('done');
+        if (note) note.textContent = 'вышло';
+        await wait(900);
+        card.classList.add('gone');
+        index += 1;
+        await wait(720);
+        if (index >= cards.length) {
+          await wait(420);
+          cursor.classList.remove('on');
+          await wait(280);
+          reset();
+          index = 0;
+          await wait(640);
+          cursor.classList.add('on');
+        } else {
+          await wait(520);
+        }
       }
     };
     if ('IntersectionObserver' in window) {
@@ -77,8 +105,8 @@
       watch.observe(pub);
     } else round();
     addEventListener('resize', () => {
-      const card = cards.find(item => item.classList.contains('loading')) || cards[index];
-      if (card) place(card);
+      const card = cards[index];
+      if (card && !card.classList.contains('gone')) place(card);
     });
   }
   const faqItems = [...document.querySelectorAll('.faq-item')];
